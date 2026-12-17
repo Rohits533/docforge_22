@@ -12,10 +12,12 @@ export function Text2PdfPanel() {
 
   function generate() {
     const out = textToPdf(text || " ", { fontSize, margin, orientation, header, footer });
-    const blob = new Blob([out], { type: "application/pdf" });
+    const blob = new Blob([new Uint8Array(out)], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "text.pdf"; a.click();
+    a.href = url;
+    a.download = "text.pdf";
+    a.click();
     URL.revokeObjectURL(url);
   }
 
@@ -31,28 +33,56 @@ export function Text2PdfPanel() {
         <p className="font-display font-extrabold text-2xl">Export settings</p>
         <label className="block text-sm font-bold">
           Font size ({fontSize}pt)
-          <input type="range" min={8} max={24} value={fontSize} onChange={(e) => setFontSize(+e.target.value)} className="w-full" />
+          <input
+            type="range"
+            min={8}
+            max={24}
+            value={fontSize}
+            onChange={(e) => setFontSize(+e.target.value)}
+            className="w-full"
+          />
         </label>
         <label className="block text-sm font-bold">
           Margin ({margin}pt)
-          <input type="range" min={20} max={100} value={margin} onChange={(e) => setMargin(+e.target.value)} className="w-full" />
+          <input
+            type="range"
+            min={20}
+            max={100}
+            value={margin}
+            onChange={(e) => setMargin(+e.target.value)}
+            className="w-full"
+          />
         </label>
         <label className="block text-sm font-bold">
           Orientation
-          <select value={orientation} onChange={(e) => setOrientation(e.target.value as any)} className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1">
+          <select
+            value={orientation}
+            onChange={(e) => setOrientation(e.target.value as any)}
+            className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1"
+          >
             <option value="portrait">Portrait</option>
             <option value="landscape">Landscape</option>
           </select>
         </label>
         <label className="block text-sm font-bold">
           Header
-          <input value={header} onChange={(e) => setHeader(e.target.value)} className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1" />
+          <input
+            value={header}
+            onChange={(e) => setHeader(e.target.value)}
+            className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1"
+          />
         </label>
         <label className="block text-sm font-bold">
           Footer
-          <input value={footer} onChange={(e) => setFooter(e.target.value)} className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1" />
+          <input
+            value={footer}
+            onChange={(e) => setFooter(e.target.value)}
+            className="w-full bg-white border-2 border-black rounded-md px-2 py-1 mt-1"
+          />
         </label>
-        <button onClick={generate} className="btn-push w-full py-3 font-bold">Generate PDF</button>
+        <button onClick={generate} className="btn-push w-full py-3 font-bold">
+          Generate PDF
+        </button>
       </div>
     </div>
   );
